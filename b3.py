@@ -6,16 +6,12 @@
 # Theo đúng yêu cầu và chuẩn RESTful, API phải có phương thức và đường dẫn chính xác là:GET /students
 #  code
 from fastapi import FastAPI
-from typing import List
 
 app = FastAPI()
 
 students = ["An", "Binh", "Cuong", "Dung"]
 
-@app.get("/students", response_model=List[str])
+@app.get("/students")
 def get_all_students():
-    """
-    Hàm lấy toàn bộ danh sách sinh viên.
-    Tên hàm rõ nghĩa (get_all_students) thay vì các tên chung chung.
-    """
-    return students
+    
+    return {"data":students}
